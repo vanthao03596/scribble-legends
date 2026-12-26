@@ -1,0 +1,21 @@
+{
+  "name": "Scribble Legends",
+  "short_name": "Scribble Legends",
+  "description": "Trò chơi đấu trường 3D với các tướng người que, vẽ bằng bút chì màu trên giấy kẻ ô.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f7f0dd",
+  "theme_color": "#f7f0dd",
+  "categories": ["games"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

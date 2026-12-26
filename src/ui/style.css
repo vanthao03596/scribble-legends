@@ -1,0 +1,78 @@
+@font-face { font-family: 'Patrick Hand'; font-weight: 400; font-display: block; src: url('../assets/patrick-hand-vietnamese-400-normal.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Patrick Hand'; font-weight: 400; font-display: block; src: url('../assets/patrick-hand-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Mali'; font-weight: 700; font-display: block; src: url('../assets/mali-vietnamese-700-normal.woff2') format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Mali'; font-weight: 700; font-display: block; src: url('../assets/mali-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: #2b2935; --red: #c8252f; --blue: #2f74c8; --grey: #5e586c; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #f7f0dd; color: var(--ink); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; user-select: none; -webkit-user-select: none; }
+#game { position: fixed; inset: 0; overflow: hidden; }
+#view, #overlay { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#overlay { pointer-events: none; }
+#ui { position: fixed; inset: 0; pointer-events: none; font-size: 1.9rem; line-height: 1.25; }
+#ui .panel { pointer-events: auto; }
+.nocursor, .nocursor * { cursor: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; position: relative; }
+button:focus-visible, input:focus-visible { outline: 0.3rem dashed var(--blue); outline-offset: 0.2rem; }
+button:disabled { cursor: default; opacity: 0.5; }
+.sk { position: relative; isolation: isolate; }
+.sk > canvas.bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.b { font-family: 'Mali', 'Patrick Hand', cursive; font-weight: 700; }
+.hudp { position: absolute; }
+.hudp.bl { left: 0.8rem; bottom: 0.6rem; } .hudp.bc { left: 50%; bottom: 0.4rem; transform: translateX(-50%); } .hudp.br { right: 1rem; bottom: 1rem; } .hudp.tr { right: 0.8rem; top: 0.8rem; } .hudp.tl { left: 0.8rem; top: 0.8rem; } .hudp.tc { left: 50%; top: 0.4rem; transform: translateX(-50%); }
+/* main menu */
+.menu { position: absolute; inset: 0; z-index: 0; isolation: isolate; }
+.menu .left { position: absolute; left: 1.8rem; top: 1.2rem; width: 52rem; bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.menu .right { position: absolute; right: 1.8rem; top: 1.6rem; width: 44rem; bottom: 1.2rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.logo { width: 52rem; height: 23.4rem; flex: none; display: block; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; flex: none; }
+.card { height: 14.6rem; text-align: left; transition: transform 0.12s; }
+@media (hover: hover) { .card:hover { transform: rotate(-0.8deg) scale(1.03); z-index: 2; } } .card.on { transform: scale(1.045); z-index: 3; }
+.card .nm { position: absolute; left: 0.9rem; right: 0.6rem; bottom: 2.5rem; font-size: 1.62rem; line-height: 1; white-space: nowrap; }
+.brief { padding: 1.7rem 2.4rem 1.2rem; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.brief h3 { font-size: 2.3rem; line-height: 1.1; } .brief p { font-size: 1.95rem; line-height: 1.22; } .brief .dim { color: var(--grey); font-size: 1.75rem; }
+.champ { padding: 2rem 2.6rem 1.8rem; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.champ .top { display: flex; align-items: center; justify-content: space-between; } .champ .who { text-align: center; } .champ .who .name { font-size: 4.4rem; line-height: 1; letter-spacing: 0.1rem; } .champ .who .ttl { font-size: 2rem; color: var(--grey); line-height: 1.2; }
+.arrow { width: 5.4rem; height: 5.4rem; flex: none; }
+.champ .blurb { font-size: 2.15rem; line-height: 1.24; min-height: 8rem; }
+.icons { display: flex; justify-content: space-between; } .icons button { width: 7.3rem; height: 7.3rem; }
+.bars { display: grid; grid-template-columns: 11.5rem 1fr; row-gap: 1.1rem; align-items: center; font-size: 2.15rem; } .bars canvas { width: 100%; height: 2.2rem; display: block; }
+.dots { display: flex; justify-content: center; gap: 1rem; } .dots button { width: 6.2rem; height: 6.2rem; }
+.diff { display: flex; gap: 0.9rem; } .diff button { flex: 1; height: 5.2rem; font-size: 2.3rem; }
+.fight { height: 10.4rem; font-size: 6rem; color: #fff8ea; letter-spacing: 0.4rem; transition: transform 0.1s; } @media (hover: hover) { .fight:hover { transform: scale(1.03) rotate(-0.6deg); } } .fight:active { transform: scale(0.98); }
+.two { display: flex; gap: 0.9rem; } .two button { flex: 1; height: 5.2rem; font-size: 2.2rem; }
+.tip { position: absolute; width: 36rem; padding: 1.7rem 2.2rem 1.8rem; pointer-events: none; z-index: 30; } .tip h4 { font-size: 2.3rem; line-height: 1.15; } .tip p { font-size: 1.9rem; line-height: 1.24; } .tip .dim { color: var(--grey); font-size: 1.7rem; }
+/* dialogs */
+.veil { position: absolute; inset: 0; background: rgba(247, 240, 221, 0.62); display: flex; align-items: center; justify-content: center; }
+.dlg { padding: 3.4rem 4.6rem 3.4rem; max-height: 97vh; } .dlg h2 { font-size: 4rem; line-height: 1.1; text-align: center; color: var(--red); margin-bottom: 1.4rem; }
+.col { display: flex; flex-direction: column; gap: 1.1rem; align-items: stretch; } .col button { height: 5.8rem; font-size: 2.6rem; }
+.row { display: flex; gap: 1.4rem; align-items: center; justify-content: center; } .row button { height: 5.6rem; padding: 0 2.4rem; font-size: 2.3rem; }
+.set { display: grid; grid-template-columns: 24rem 30rem 8rem; gap: 1.5rem 1.6rem; align-items: center; font-size: 2.3rem; } .set .val { text-align: right; color: var(--grey); } .set small { display: block; font-size: 1.65rem; color: var(--grey); line-height: 1.1; }
+input[type='range'] { appearance: none; -webkit-appearance: none; width: 100%; height: 3rem; background: none; cursor: pointer; } input[type='range']::-webkit-slider-runnable-track { height: 0.6rem; background: repeating-linear-gradient(115deg, var(--blue) 0 0.3rem, #8ab4e4 0.3rem 0.55rem); border: 0.18rem solid var(--ink); border-radius: 0.5rem 0.2rem 0.6rem 0.3rem; } input[type='range']::-moz-range-track { height: 0.5rem; background: var(--blue); border: 0.18rem solid var(--ink); border-radius: 0.4rem; } input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 2.9rem; margin-top: -1.35rem; background: #f4bc3c; border: 0.25rem solid var(--ink); border-radius: 0.3rem 0.4rem 50% 50%; } input[type='range']::-moz-range-thumb { width: 1.4rem; height: 2.4rem; background: #f4bc3c; border: 0.25rem solid var(--ink); border-radius: 0.3rem 0.4rem 50% 50%; }
+.tog { width: 14rem; height: 4.4rem; font-size: 2.1rem; }
+.keys { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 0.62rem 1.5rem; align-items: center; font-size: 2.05rem; } .keys .k { justify-self: end; min-width: 5rem; text-align: center; padding: 0.2rem 1rem; border: 0.22rem solid var(--ink); border-bottom-width: 0.42rem; border-radius: 0.5rem 0.8rem 0.6rem 0.7rem; background: #fffdf4; font-size: 1.9rem; white-space: nowrap; } .keys .t { padding-right: 1.6rem; white-space: nowrap; }
+.shop { width: 122rem; padding: 3rem 4.6rem 3rem 7rem; } .shop .items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; } .item { height: 21.6rem; padding: 1.2rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; } .item canvas.ic { width: 7.4rem; height: 7.4rem; } .item .n { font-size: 1.85rem; line-height: 1.08; } .item .d { font-size: 1.66rem; color: var(--grey); line-height: 1.12; margin-top: 0.3rem; } .item .c { margin-top: auto; font-size: 2.1rem; color: #8a6208; }
+.shop .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; } .shop .head h2 { margin: 0; } .shop .own { display: flex; gap: 1.2rem; margin-top: 1.6rem; align-items: center; } .slot { width: 19rem; height: 7.4rem; display: flex; align-items: center; gap: 0.8rem; padding: 0 1rem; text-align: left; font-size: 1.65rem; line-height: 1.05; } .slot canvas.ic { width: 5.2rem; height: 5.2rem; flex: none; }
+.res { width: 108rem; padding: 4rem 5.4rem 3.2rem 8.6rem; position: relative; } .res .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 4.6rem; font-size: 2.25rem; margin-top: 1rem; } .res .grid div { display: flex; justify-content: space-between; border-bottom: 0.14rem dashed #b8b0a0; line-height: 1.32; } .res .stars { display: flex; justify-content: flex-start; gap: 2.4rem; margin: 0.6rem 0 0.4rem; } .res .stars div { width: 23rem; text-align: center; font-size: 1.85rem; line-height: 1.12; } .res .stars canvas { width: 9.4rem; height: 9.4rem; display: block; margin: 0 auto 0.3rem; } .stamp { position: absolute; right: 1.6rem; top: -0.6rem; width: 43rem; height: 16.4rem; animation: stamp 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both 0.25s; } .res .score { font-size: 3.8rem; margin: 1rem 0 1.2rem; display: flex; justify-content: space-between; align-items: baseline; } .res .score small { font-size: 2.1rem; color: var(--grey); font-family: 'Patrick Hand'; font-weight: 400; }
+@keyframes stamp { from { transform: scale(2.6) rotate(-16deg); opacity: 0; } to { transform: scale(1) rotate(-7deg); opacity: 1; } }
+.load { position: absolute; inset: 0; background: #f7f0dd; display: flex; align-items: center; justify-content: center; } .load canvas { width: 80rem; height: 46rem; }
+.note { position: absolute; left: 50%; bottom: 3.4rem; transform: translateX(-50%); font-size: 2rem; color: var(--grey); }
+/* fingers */
+.touch, .touch * { touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; } .touch { overscroll-behavior: none; }
+.pad { position: absolute; inset: 0; } .pad canvas { position: absolute; pointer-events: none; }
+.turn { display: none; position: absolute; inset: 0; z-index: 100; background: #f7f0dd; background-image: linear-gradient(#cfe0ee 0.2vmin, transparent 0.2vmin), linear-gradient(90deg, #cfe0ee 0.2vmin, transparent 0.2vmin); background-size: 5vmin 5vmin; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin; text-align: center; padding: 6vmin; } .upright .turn { display: flex; }
+.turn canvas:not(.bg) { width: 56vmin; height: 38.2vmin; } .turn h2 { font-size: 7.4vmin; line-height: 1.1; color: var(--red); } .turn p { font-size: 4.6vmin; line-height: 1.3; } .turn button { font-size: 4.6vmin; padding: 3vmin 6vmin; margin-top: 3vmin; }
+.keys + .hint { text-align: center; margin: 1.6rem auto 1.4rem; color: var(--grey); font-size: 1.9rem; max-width: 92rem; }
+/* phones: the page is about 121 x 56 rem */
+.phone .menu .left { left: 1rem; top: 0.6rem; bottom: 0.6rem; width: 49rem; gap: 0.5rem; } .phone .menu .right { right: 1rem; top: 0.8rem; bottom: 0.6rem; width: 41rem; gap: 0.6rem; }
+.phone .logo { width: 28rem; height: 12.6rem; } .phone .cards { flex: 1; min-height: 0; grid-template-rows: repeat(3, 1fr); gap: 0.4rem; } .phone .card { height: auto; min-height: 0; }
+.phone .brief { position: fixed; left: 51rem; right: 43rem; bottom: 0.8rem; height: 15.5rem; padding: 1.7rem 2rem 1.2rem; } .phone .brief .goal { display: none; }
+.phone .champ { padding: 1.3rem 2rem 1.3rem; } .phone .champ .who .name { font-size: 3.6rem; } .phone .champ .who .ttl { font-size: 1.75rem; } .phone .arrow { width: 5.6rem; height: 5.2rem; } .phone .champ .blurb { font-size: 1.8rem; line-height: 1.16; min-height: 4.2rem; }
+.phone .icons button { width: 6.7rem; height: 6.7rem; } .phone .bars { grid-template-columns: auto 1fr auto 1fr; gap: 0.5rem 0.9rem; font-size: 1.75rem; } .phone .bars canvas { height: 1.6rem; } .phone .dots button { width: 6.1rem; height: 6.1rem; }
+.phone .diff button, .phone .two button { height: 5rem; font-size: 2.2rem; } .phone .fight { height: 8rem; font-size: 5rem; }
+.phone .dlg { padding: 2.2rem 3.4rem 2.2rem; } .phone .dlg h2 { font-size: 3.2rem; margin-bottom: 0.8rem; } .phone .col { display: grid; grid-template-columns: 1fr 1fr; width: 62rem !important; gap: 1rem; } .phone .col button { height: 6.4rem; } .phone .col button:first-child { grid-column: 1 / -1; height: 7.4rem; }
+.phone .set { grid-template-columns: 18.5rem 19rem 5.4rem 18.5rem 19rem 5.4rem; gap: 0.9rem 1.1rem; font-size: 2rem; } .phone .set small { font-size: 1.5rem; } .phone .set input[type='range'] { height: 4.6rem; } .phone .tog { height: 4.8rem; } .phone .dlg .row { margin-top: 1.2rem !important; }
+.phone .keys { font-size: 1.85rem; gap: 0.5rem 1.2rem; } .phone .keys .k { font-size: 1.75rem; } .phone .keys + .hint { margin: 1rem auto 0.4rem; font-size: 1.75rem; }
+.phone .shop { width: 112rem; padding: 1.8rem 3rem 1.6rem 6rem; } .phone .shop .head { margin-bottom: 0.5rem; } .phone .shop .items { gap: 0.6rem; } .phone .item { height: 16.4rem; padding: 0.9rem 0.8rem; } .phone .item canvas.ic { width: 4.6rem; height: 4.6rem; } .phone .item .n { font-size: 1.75rem; } .phone .item .d { font-size: 1.55rem; margin-top: 0.1rem; } .phone .item .c { font-size: 1.85rem; } .phone .shop p { margin-top: 0.1rem !important; min-height: 2.2rem !important; font-size: 1.7rem !important; }
+.phone .shop .own { gap: 0.7rem; } .phone .slot { width: 17.4rem; height: 6rem; font-size: 1.55rem; } .phone .slot canvas.ic { width: 4.2rem; height: 4.2rem; }
+.phone .res { width: 108rem; padding: 2rem 4rem 1.8rem 7rem; } .phone .res .stars { margin: 0.2rem 0 0; } .phone .res .stars canvas { width: 6.4rem; height: 6.4rem; margin-bottom: 0; } .phone .res .stars div { font-size: 1.7rem; } .phone .res .grid { font-size: 1.95rem; line-height: 1.2; margin-top: 0.4rem; gap: 0.1rem 4rem; } .phone .res .score { font-size: 2.8rem; margin: 0.5rem 0 0.6rem; } .phone .res .score small { font-size: 1.8rem; } .phone .stamp { width: 34rem; height: 13rem; }
+.phone .load canvas { width: 78rem; height: 44.85rem; }

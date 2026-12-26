@@ -1,0 +1,22 @@
+{
+  "name": "scribble-legends",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-player 3D arena battle drawn entirely in colored pencil on squared notebook paper.",
+  "homepage": "https://vanthao03596.github.io/scribble-legends/",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
